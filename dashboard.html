@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Global xpress Logistics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">Global xpress</div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                            <i class="ri-dashboard-line"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#create-shipment" class="nav-link" data-section="create-shipment">
+                            <i class="ri-add-box-line"></i>
+                            <span>Create Shipment</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#my-shipments" class="nav-link" data-section="my-shipments">
+                            <i class="ri-truck-line"></i>
+                            <span>My Shipments</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#track-package" class="nav-link" data-section="track-package">
+                            <i class="ri-search-line"></i>
+                            <span>Track Package</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#profile" class="nav-link" data-section="profile">
+                            <i class="ri-user-line"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <i class="ri-logout-box-line"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="ri-menu-line"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User Avatar" class="avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">John Doe</span>
+                            <span class="user-role">Customer</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content Sections -->
+            <div class="content-wrapper">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="ri-truck-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalShipments">0</h3>
+                                <p>Total Shipments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="ri-time-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="pendingShipments">0</h3>
+                                <p>In Transit</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="ri-checkbox-circle-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="deliveredShipments">0</h3>
+                                <p>Delivered</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="ri-money-dollar-circle-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalSpent">$0</h3>
+                                <p>Total Spent</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-shipments">
+                        <h2>Recent Shipments</h2>
+                        <div class="shipments-list" id="recentShipmentsList">
+                            <!-- Recent shipments will be populated here -->
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Create Shipment Section -->
+                <section id="create-shipment-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Create New Shipment</h2>
+                        <p>Fill out the form below to create a new shipment and generate a tracking number</p>
+                    </div>
+                    
+                    <form class="shipment-form" id="shipmentForm">
+                        <div class="form-section">
+                            <h3>Sender Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="senderName">Sender Name</label>
+                                    <input type="text" id="senderName" name="senderName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="senderPhone">Phone Number</label>
+                                    <input type="tel" id="senderPhone" name="senderPhone" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="senderAddress">Pickup Address</label>
+                                <textarea id="senderAddress" name="senderAddress" rows="3" required></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>Recipient Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="recipientName">Recipient Name</label>
+                                    <input type="text" id="recipientName" name="recipientName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="recipientPhone">Phone Number</label>
+                                    <input type="tel" id="recipientPhone" name="recipientPhone" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="recipientAddress">Delivery Address</label>
+                                <textarea id="recipientAddress" name="recipientAddress" rows="3" required></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3>Package Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="packageType">Package Type</label>
+                                    <select id="packageType" name="packageType" required>
+                                        <option value="">Select package type</option>
+                                        <option value="document">Document</option>
+                                        <option value="package">Package</option>
+                                        <option value="box">Box</option>
+                                        <option value="envelope">Envelope</option>
+                                        <option value="pallet">Pallet</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="serviceType">Service Type</label>
+                                    <select id="serviceType" name="serviceType" required>
+                                        <option value="">Select service</option>
+                                        <option value="standard">Standard Delivery (3-5 days)</option>
+                                        <option value="express">Express Delivery (1-2 days)</option>
+                                        <option value="overnight">Overnight Delivery</option>
+                                        <option value="international">International Shipping</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="weight">Weight (kg)</label>
+                                    <input type="number" id="weight" name="weight" step="0.1" min="0.1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dimensions">Dimensions (L x W x H cm)</label>
+                                    <input type="text" id="dimensions" name="dimensions" placeholder="e.g., 30 x 20 x 15">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="description">Package Description</label>
+                                <textarea id="description" name="description" rows="3" placeholder="Brief description of package contents"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="ri-add-line"></i>
+                                Create Shipment
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="ri-refresh-line"></i>
+                                Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </section>
+                
+                <!-- My Shipments Section -->
+                <section id="my-shipments-section" class="content-section">
+                    <div class="section-header">
+                        <h2>My Shipments</h2>
+                        <p>View and manage all your shipments</p>
+                    </div>
+                    
+                    <div class="shipments-table-container">
+                        <table class="shipments-table">
+                            <thead>
+                                <tr>
+                                    <th>Tracking Number</th>
+                                    <th>Recipient</th>
+                                    <th>Service</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shipmentsTableBody">
+                                <!-- Shipments will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Track Package Section -->
+                <section id="track-package-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Track Package</h2>
+                        <p>Enter any tracking number to get real-time updates</p>
+                    </div>
+                    
+                    <div class="tracking-form">
+                        <div class="input-group">
+                            <input type="text" id="dashboardTrackingNumber" placeholder="Enter Tracking Number">
+                            <button onclick="trackPackageFromDashboard()" class="btn btn-primary">
+                                <i class="ri-search-line"></i>
+                                Track
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="dashboardTrackingResult" class="tracking-result"></div>
+                </section>
+                
+                <!-- Profile Section -->
+                <section id="profile-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Profile Settings</h2>
+                        <p>Manage your account information</p>
+                    </div>
+                    
+                    <form class="profile-form" id="profileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileFirstName">First Name</label>
+                                <input type="text" id="profileFirstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileLastName">Last Name</label>
+                                <input type="text" id="profileLastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileEmail">Email Address</label>
+                            <input type="email" id="profileEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profilePhone">Phone Number</label>
+                            <input type="tel" id="profilePhone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="profileCompany">Company Name</label>
+                            <input type="text" id="profileCompany" name="company">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="ri-save-line"></i>
+                                Update Profile
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script src="dashboard.js"></script>
+</body>
+</html>

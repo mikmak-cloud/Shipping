@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Shipment - Global xpress Logistics</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"/>
+</head>
+<body>
+    <header class="tracker-header">        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html">Global xpress Logistics</a>
+            </div><div class="nav-links">
+                <a href="../dashboard.html">Dashboard</a>
+                <a href="../index.html">Back to Home</a>
+            </div>
+        </nav>
+    </header>
+    
+    <main class="main-content">
+        <div class="tracker-container">            <div class="tracker-header-content">
+                <i class="ri-truck-line tracker-icon"></i>
+                <h1>Track Your Shipment</h1>
+                <p>Enter your tracking number below to get real-time updates on your package location, delivery status, and estimated arrival time</p>
+            </div>
+            
+            <div class="tracking-form">
+                <div class="input-group">
+                    <input type="text" id="trackingNumber" placeholder="Enter Tracking Number (e.g., ABC123, XYZ789)">
+                    <button onclick="trackShipment()" class="track-btn">
+                        <i class="ri-search-line"></i>
+                        Track Package
+                    </button>
+                </div>            </div>
+            
+            <div id="result" class="result-container"></div>
+        </div>
+    </main>
+      <footer class="tracker-footer">
+        <p>&copy; 2025 Global xpress Logistics. All rights reserved. | Trusted worldwide shipping partner since 2003</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
